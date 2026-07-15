@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #2b2d42;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px; /* Ancho óptimo para lectura prolongada */
+  padding: 20px;
+  margin: 40px auto;
+}
+
+/* --- VISTA PREVIA / SOBRE --- */
+.sobre-preview {
+  background: #ffffff;
+  padding: 45px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #eaeaea;
+}
+
+.sobre-preview:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.icono {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.sobre-preview h2 {
+  margin: 10px 0;
+  font-size: 1.5rem;
+  color: #1a1a2e;
+}
+
+.preview-texto {
+  color: #6c757d;
+  font-style: italic;
+  margin: 20px auto 30px;
+  max-width: 80%;
+  line-height: 1.6;
+}
+
+.btn-abrir {
+  background: #2b2d42;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.sobre-preview:hover .btn-abrir {
+  background: #1a1a2e;
+  transform: scale(1.02);
+}
+
+/* --- CARTA ABIERTA --- */
+.carta-abierta {
+  background: #fffdf9; /* Tono cálido muy sutil tipo papel */
+  padding: 50px 45px;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  animation: abrirCarta 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border: 1px solid #f2ede4;
+}
+
+@keyframes abrirCarta {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.btn-cerrar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: #a0a0a0;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-cerrar:hover {
+  background: #f0ece1;
+  color: #2b2d42;
+}
+
+/* Typography pensada para textos largos */
+.contenido-carta {
+  font-size: 1.1rem;
+  line-height: 1.85; 
+  color: #333333;
+  letter-spacing: 0.2px;
+}
+
+.contenido-carta p {
+  margin-top: 0;
+  margin-bottom: 1.6em;
+  text-align: left;
+}
+
+.contenido-carta p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+  .container {
+    margin: 10px auto;
+  }
+  .sobre-preview, .carta-abierta {
+    padding: 35px 20px;
+  }
+  .preview-texto {
+    max-width: 100%;
+  }
+  .contenido-carta {
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+}
